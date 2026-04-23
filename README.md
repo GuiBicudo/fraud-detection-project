@@ -1,4 +1,4 @@
-# 🔍 Fraud Detection Pipeline
+# Fraud Detection Pipeline
 
 > **Pipeline offline de detecção de fraudes em transações financeiras.**  
 > Processa lotes de transações em CSV, aplica um modelo de Machine Learning e gera relatórios classificando cada transação como legítima ou fraudulenta, com nível de risco associado.
@@ -154,7 +154,7 @@ Após a execução do notebook, os seguintes arquivos serão gerados automaticam
 - `config/feature_columns.json` — lista de features
 - `config/model_metadata.json` — métricas e metadados do modelo
 
-> ⚠️ **Importante:** Não pule esta etapa. O pipeline depende do modelo treinado.
+ **Importante:** Não pule esta etapa. O pipeline depende do modelo treinado.
 
 ### 3. Preparar os dados de entrada
 
