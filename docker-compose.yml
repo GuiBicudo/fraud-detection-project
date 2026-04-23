@@ -1,0 +1,64 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# docker-compose.yml — Pipeline Offline de Detecção de Fraudes
+#
+# Serviços:
+#   pipeline  — execução do pipeline principal (offline batch)
+#   train     — (opcional) re-treina o modelo a partir do notebook
+#   gen-data  — gera dados de teste sintéticos
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Pipeline Principal ──────────────────────────────────────────────────────
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fraud_pipeline
+    volumes:
+      - ./data/input:/app/data/input          # CSVs de entrada
+      - ./data/output:/app/data/output        # Resultados gerados
+      - ./src/models:/app/models              # Modelo treinado (.joblib)
+      - ./config:/app/config                  # feature_columns.json, metadata
+      - ./logs:/app/logs                      # Logs de execução
+    environment:
+      - PYTHONPATH=/app/src
+    command:
+      - "--input"
+      - "/app/data/input/transactions.csv"
+      - "--output-dir"
+      - "/app/data/output"
+      - "--model-path"
+      - "/app/models/fraud_detector.joblib"
+      - "--threshold"
+      - "${FRAUD_THRESHOLD:-0.5}"
+      - "--report-format"
+      - "${REPORT_FORMAT:-both}"
+    restart: "no"                              # execução única (offline)
+
+  # ── Gerador de Dados de Teste ───────────────────────────────────────────────
+  gen-data:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fraud_gen_data
+    volumes:
+      - ./data/input:/app/data/input
+    entrypoint: ["python", "src/utils/generate_sample_data.py"]
+    command:
+      - "--n"
+      - "${N_SAMPLES:-5000}"
+      - "--fraud-rate"
+      - "${FRAUD_RATE:-0.02}"
+      - "--output"
+      - "/app/data/input/transactions.csv"
+    profiles:
+      - tools                                  # só executa com --profile tools
+    restart: "no"
+
+# ── Volumes nomeados (opcional para persistência entre runs) ──────────────────
+volumes:
+  fraud_output:
+  fraud_logs:
