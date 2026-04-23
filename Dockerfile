@@ -24,7 +24,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar código-fonte
 COPY src/ ./src/
-COPY config/ ./config/
 
 # Criar diretórios de dados e logs (serão sobrescritos por volumes)
 RUN mkdir -p /app/data/input /app/data/output /app/logs /app/models

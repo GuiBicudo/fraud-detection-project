@@ -11,10 +11,10 @@ import sys
 import time
 from pathlib import Path
 
-from pipeline.ingestor import load_transactions
-from pipeline.preprocessor import preprocess_transactions
-from pipeline.predictor import load_model, run_predictions
-from pipeline.reporter import generate_report
+from ingestor import load_transactions
+from preprocessor import preprocess_transactions
+from predictor import load_model, run_predictions
+from reporter import generate_report
 
 # ── Logging ──────────────────────────────────────────────────────────────────
 logging.basicConfig(

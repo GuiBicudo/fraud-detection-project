@@ -11,3 +11,5 @@ data/output/*
 !data/.gitkeep
 
 .ipynb_checkpoints/
+
+data/input/
